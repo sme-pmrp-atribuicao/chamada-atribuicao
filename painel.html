@@ -8,8 +8,8 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0; background: #020617; color: #f8fafc;
-      height: 100vh; display: flex; flex-direction: column; padding: 24px;
-      gap: 20px; overflow: hidden;
+      min-height: 100vh; display: flex; flex-direction: column; padding: 24px;
+      gap: 20px;
     }
     header {
       display: flex; justify-content: space-between; align-items: center;
@@ -28,41 +28,56 @@
     }
     .destaque {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border: 3px solid #38bdf8; border-radius: 20px; padding: 30px 32px;
+      border: 3px solid #38bdf8; border-radius: 20px; padding: 28px 32px;
       text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       transition: all 0.3s ease;
     }
     .destaque.piscar {
       background: #0369a1; border-color: #fde047; transform: scale(1.01);
     }
+    .destaque-topo {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 10px;
+    }
     .destaque-tag {
       display: inline-block; background: #38bdf8; color: #020617;
       font-weight: 800; padding: 6px 18px; border-radius: 999px;
-      font-size: 1.15rem; text-transform: uppercase; margin-bottom: 12px;
+      font-size: 1.1rem; text-transform: uppercase;
+    }
+    .destaque-class {
+      display: none; align-items: center;
+      background: rgba(253, 224, 71, 0.16); border: 2px solid #fde047; color: #fde047;
+      font-weight: 800; padding: 5px 16px; border-radius: 999px;
+      font-size: 1.1rem; letter-spacing: 0.4px;
     }
     .destaque-nome {
-      font-size: clamp(2.4rem, 4.8vw, 4.4rem); font-weight: 900;
+      font-size: clamp(2.4rem, 4.8vw, 4.3rem); font-weight: 900;
       margin: 8px 0; color: #ffffff; line-height: 1.1;
     }
     .destaque-atendente {
-      font-size: clamp(1.35rem, 2.3vw, 2rem); font-weight: 700; color: #fde047; margin-top: 8px;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 700; color: #fde047; margin-top: 8px;
     }
     .grid-listas {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px; flex: 1; align-content: start;
     }
     .card-lista {
       background: #0f172a; border: 1px solid #334155; border-radius: 16px;
       padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 150px;
+      min-height: 155px;
     }
     .card-cargo {
-      font-size: 1.08rem; font-weight: 800; color: #38bdf8;
+      font-size: 1.05rem; font-weight: 800; color: #38bdf8;
       border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
-      display: flex; justify-content: space-between;
+      display: flex; justify-content: space-between; gap: 8px;
     }
-    .card-atual { font-size: 1.4rem; font-weight: 800; color: #fff; margin: 6px 0; }
-    .card-atendente { font-size: 0.98rem; color: #fde047; font-weight: 700; }
+    .card-atual { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 4px 0; }
+    .card-class {
+      display: inline-block; font-size: 0.85rem; font-weight: 800; color: #fde047;
+      background: rgba(253, 224, 71, 0.12); border: 1px solid rgba(253, 224, 71, 0.35);
+      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .card-atendente { font-size: 0.96rem; color: #fde047; font-weight: 700; margin-top: 4px; }
     .card-proximo {
       margin-top: 12px; padding-top: 8px; border-top: 1px dashed #334155;
       font-size: 0.9rem; color: #94a3b8;
@@ -79,7 +94,10 @@
   </header>
 
   <section class="destaque" id="boxDestaque">
-    <div class="destaque-tag" id="destaqueCargo">AGUARDANDO CHAMADA</div>
+    <div class="destaque-topo">
+      <div class="destaque-tag" id="destaqueCargo">AGUARDANDO CHAMADA</div>
+      <div class="destaque-class" id="destaqueClass"></div>
+    </div>
     <div class="destaque-nome" id="destaqueNome">—</div>
     <div class="destaque-atendente" id="destaqueAtendente">Fique atento ao painel</div>
   </section>
@@ -179,7 +197,6 @@
           setTimeout(concluir, 400);
         };
 
-        // Fallback caso algum navegador não dispare onend em algumas vozes
         const estimativaMs = Math.max(2200, texto.length * 95);
         const timerSeguranca = setTimeout(encerrarUmaVez, estimativaMs);
 
@@ -194,7 +211,19 @@
 
     function exibirDestaqueChamada(chamada, piscar) {
       const responsavel = chamada.atendente || chamada.mesa || '';
+      const classificacao = String(chamada.classificacao || '').trim();
+
       document.getElementById('destaqueCargo').textContent = chamada.cargo || 'CHAMADA';
+
+      const classEl = document.getElementById('destaqueClass');
+      if (classificacao) {
+        classEl.textContent = `Classificação: ${classificacao}`;
+        classEl.style.display = 'inline-flex';
+      } else {
+        classEl.textContent = '';
+        classEl.style.display = 'none';
+      }
+
       document.getElementById('destaqueNome').textContent = chamada.nome || '—';
       document.getElementById('destaqueAtendente').textContent =
         responsavel ? `Atendente: ${responsavel}` : '';
@@ -217,8 +246,9 @@
       exibirDestaqueChamada(chamada, true);
 
       const nomeCurto = primeiroEUltimoNome(chamada.nome);
+      const classTexto = chamada.classificacao ? `classificação ${chamada.classificacao}` : '';
       const cargo = chamada.cargo ? `cargo ${chamada.cargo}` : '';
-      const frase = `${['Atenção', nomeCurto, cargo].filter(Boolean).join(', ')}.`;
+      const frase = `${['Atenção', nomeCurto, classTexto, cargo].filter(Boolean).join(', ')}.`;
 
       tocarCampainha(() => {
         falarTexto(frase, () => {
@@ -252,6 +282,7 @@
             exibirDestaqueChamada(data.ultimaChamada, false);
           } else if (!data.listas || data.listas.every(l => !l.atual)) {
             document.getElementById('destaqueCargo').textContent = 'AGUARDANDO CHAMADA';
+            document.getElementById('destaqueClass').style.display = 'none';
             document.getElementById('destaqueNome').textContent = '—';
             document.getElementById('destaqueAtendente').textContent = 'Fique atento ao painel';
           }
@@ -262,6 +293,7 @@
             filaChamadas.length = 0;
             atualizarBadgeFila();
             document.getElementById('destaqueCargo').textContent = 'AGUARDANDO CHAMADA';
+            document.getElementById('destaqueClass').style.display = 'none';
             document.getElementById('destaqueNome').textContent = '—';
             document.getElementById('destaqueAtendente').textContent = 'Fique atento ao painel';
           } else {
@@ -293,12 +325,16 @@
           const responsavelLista = lista.atendente || lista.mesa || '';
           const card = document.createElement('div');
           card.className = 'card-lista';
+          const classBadge = lista.atual && lista.classificacaoAtual
+            ? `<div class="card-class">Classificação: ${lista.classificacaoAtual}</div>`
+            : '';
           card.innerHTML = `
             <div>
               <div class="card-cargo">
                 <span>${lista.cargo}</span>
                 <span>${lista.indiceAtual}/${lista.total}</span>
               </div>
+              ${classBadge}
               <div class="card-atual">${lista.atual || 'Aguardando'}</div>
               <div class="card-atendente">${lista.atual && responsavelLista ? `Atendente: ${responsavelLista}` : ''}</div>
             </div>
