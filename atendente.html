@@ -14,7 +14,7 @@
       margin-bottom: 14px; border: 1px solid #334155;
     }
     label {
-      display: block; font-size: 0.82rem; color: #94a3b8;
+      display: block; font-size: 0.8rem; color: #94a3b8;
       margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
     }
     select, input {
@@ -31,33 +31,51 @@
       font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #38bdf8; font-weight: 700;
     }
     .badges-row {
-      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
     }
     .badge-class {
       background: rgba(253, 224, 71, 0.14); color: #fde047; border: 1px solid rgba(253, 224, 71, 0.4);
     }
-    .badge-code {
-      background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4);
+
+    .btn-copiar {
+      display: inline-flex; align-items: center; gap: 6px;
+      width: auto; margin: 0; padding: 5px 12px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem; font-weight: 700;
+      background: rgba(56, 189, 248, 0.15); color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45); cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
+    .btn-copiar:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.28); color: #ffffff;
+    }
+    .btn-copiar.copiado {
+      background: rgba(22, 163, 74, 0.28); color: #86efac; border-color: #22c55e;
+    }
+    .btn-copiar.sem-codigo {
+      opacity: 0.55; cursor: default; font-family: system-ui, sans-serif;
+    }
+
     .atual-nome { font-size: 1.4rem; font-weight: 800; margin: 10px 0 4px; color: #fff; }
-    .atual-info { font-size: 0.85rem; color: #94a3b8; }
+    .atual-info { font-size: 0.85rem; color: #94a3b8; margin-top: 8px; }
     .proximo-box {
       margin-top: 12px; padding: 10px 12px; background: rgba(15, 23, 42, 0.65);
       border-radius: 10px; border: 1px dashed #334155;
       font-size: 0.9rem; color: #cbd5e1; text-align: center;
+      display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap;
     }
 
-    button {
+    button.acao-btn {
       width: 100%; padding: 15px; border: none; border-radius: 12px;
       font-size: 1.05rem; font-weight: 700; cursor: pointer; margin-bottom: 10px;
       transition: transform 0.08s ease, opacity 0.2s;
     }
-    button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.acao-btn:active { transform: scale(0.98); }
+    button.acao-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: #16a34a; color: #fff; font-size: 1.18rem; }
     .btn-repeat { background: #0284c7; color: #fff; }
     .btn-back { background: #334155; color: #cbd5e1; font-size: 0.9rem; padding: 12px; }
@@ -66,37 +84,40 @@
       font-size: 0.85rem; padding: 11px; margin-top: 4px;
     }
 
-    .vizinhanca-titulo {
+    .contexto-header {
+      display: flex; justify-content: space-between; align-items: center;
       font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.6px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+      letter-spacing: 0.5px; color: #94a3b8; margin-bottom: 10px;
     }
-    .titulo-ant { color: #94a3b8; }
-    .titulo-prox { color: #38bdf8; }
-    .viz-lista { display: flex; flex-direction: column; gap: 6px; }
-    .viz-item {
+    .ctx-grid { display: flex; flex-direction: column; gap: 8px; }
+    .ctx-card {
       background: #0f172a; border: 1px solid #263349; border-radius: 10px;
-      padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .viz-item.ant { opacity: 0.78; border-left: 3px solid #64748b; }
-    .viz-item.prox { border-left: 3px solid #38bdf8; }
-    .viz-item.prox-imediato { border-color: #16a34a; background: rgba(22, 163, 74, 0.08); }
-    .viz-esq { min-width: 0; flex: 1; }
-    .viz-nome { font-weight: 700; font-size: 0.94rem; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .viz-meta { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
-    .viz-cod {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem; color: #7dd3fc; background: #1e293b;
-      padding: 3px 8px; border-radius: 6px; border: 1px solid #334155; white-space: nowrap;
+    .ctx-card.anterior { border-left: 3px solid #64748b; opacity: 0.85; }
+    .ctx-card.proximo { border-left: 3px solid #22c55e; background: rgba(22, 163, 74, 0.07); }
+    .ctx-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
     }
-    .viz-vazio {
+    .tag-ant { background: #1e293b; color: #94a3b8; }
+    .tag-prox { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .ctx-nome { font-weight: 700; font-size: 0.95rem; color: #f8fafc; }
+    .ctx-sub { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+    .ctx-vazio {
       font-size: 0.84rem; color: #64748b; font-style: italic;
       padding: 8px 10px; background: #0f172a; border-radius: 8px; border: 1px dashed #263349;
     }
-    .divisor-viz {
-      margin: 12px 0; padding: 6px 10px; border-radius: 8px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #e0f2fe; font-size: 0.8rem; font-weight: 700; text-align: center;
+
+    .toast-copia {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #16a34a; color: #fff; font-weight: 700; font-size: 0.88rem;
+      padding: 9px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
     }
+    .toast-copia.visivel { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     .status-bar { text-align: center; font-size: 0.8rem; color: #94a3b8; margin-top: 6px; }
   </style>
 </head>
@@ -118,7 +139,7 @@
         <div class="atual-nome" id="atualNome">—</div>
         <div class="badges-row" id="atualBadges" style="display: none;">
           <span class="badge badge-class" id="atualClass">Class.: —</span>
-          <span class="badge badge-code" id="atualCod">Cód.: —</span>
+          <span id="atualCodContainer"></span>
         </div>
         <div class="atual-info" id="atualInfo">Aguardando início</div>
       </div>
@@ -126,34 +147,30 @@
       <div class="proximo-box" id="proximoBox">Próximo: —</div>
     </div>
 
-    <button class="btn-primary" id="btnChamar" onclick="acao('chamar')">CHAMAR PRÓXIMO</button>
-    <button class="btn-repeat" id="btnRepetir" onclick="acao('repetir')">CHAMAR NOVAMENTE</button>
-    <button class="btn-back" id="btnVoltar" onclick="acao('voltar')">Voltar 1 posição (correção)</button>
-    <button class="btn-reset" id="btnReset" onclick="reiniciarTudo()">Reiniciar tudo do zero</button>
+    <button class="acao-btn btn-primary" id="btnChamar" onclick="acao('chamar')">CHAMAR PRÓXIMO</button>
+    <button class="acao-btn btn-repeat" id="btnRepetir" onclick="acao('repetir')">CHAMAR NOVAMENTE</button>
+    <button class="acao-btn btn-back" id="btnVoltar" onclick="acao('voltar')">Voltar 1 posição (correção)</button>
+    <button class="acao-btn btn-reset" id="btnReset" onclick="reiniciarTudo()">Reiniciar tudo do zero</button>
 
     <div class="card">
-      <div class="vizinhanca-titulo">
-        <span class="titulo-ant">3 Anteriores (já chamados)</span>
-        <span id="contadorPosicao" style="color:#94a3b8;">Posição 0/0</span>
+      <div class="contexto-header">
+        <span>Anterior e Próximo</span>
+        <span id="contadorPosicao">Chamados: 0/0</span>
       </div>
-      <div class="viz-lista" id="listaAnteriores"></div>
-
-      <div class="divisor-viz" id="marcadorAtual">POSIÇÃO ATUAL: NINGUÉM CHAMADO</div>
-
-      <div class="vizinhanca-titulo">
-        <span class="titulo-prox">3 Próximos na fila</span>
-      </div>
-      <div class="viz-lista" id="listaProximos"></div>
+      <div class="ctx-grid" id="boxContexto"></div>
     </div>
 
     <div class="status-bar" id="statusBar">Sincronizando...</div>
   </div>
+
+  <div class="toast-copia" id="toastCopia">Código copiado!</div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbyxBYfub-1kBUYrSyzELTTHtZzcgZN6FpLOBMwDSavQaRic3PS-ByPxwpJrf2kvb9rz/exec";
 
     let estadoGlobal = null;
     let carregando = false;
+    let toastTimer = null;
 
     const cargoSelect = document.getElementById('cargoSelect');
     const atendenteInput = document.getElementById('atendenteInput');
@@ -182,6 +199,70 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById('toastCopia');
+      toast.textContent = msg;
+      toast.classList.add('visivel');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visivel'), 1600);
+    }
+
+    async function copiarTexto(texto, btnEl) {
+      const limpo = String(texto || '').trim();
+      if (!limpo) return;
+
+      let copiou = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(limpo);
+          copiou = true;
+        }
+      } catch (_) {
+        copiou = false;
+      }
+
+      if (!copiou) {
+        const ta = document.createElement('textarea');
+        ta.value = limpo;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          copiou = document.execCommand('copy');
+        } catch (_) {
+          copiou = false;
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copiou) {
+        mostrarToast(`Código "${limpo}" copiado!`);
+        if (btnEl) {
+          const textoOriginal = btnEl.dataset.labelOriginal || btnEl.textContent;
+          btnEl.dataset.labelOriginal = textoOriginal;
+          btnEl.classList.add('copiado');
+          btnEl.textContent = `✓ ${limpo} (Copiado)`;
+          clearTimeout(btnEl._copiaTimer);
+          btnEl._copiaTimer = setTimeout(() => {
+            btnEl.classList.remove('copiado');
+            btnEl.textContent = btnEl.dataset.labelOriginal;
+          }, 1400);
+        }
+      } else {
+        mostrarToast('Não foi possível copiar automaticamente.');
+      }
+    }
+
+    function renderBotaoCodigo(codigo, prefixo = 'Cód.') {
+      const cod = String(codigo || '').trim();
+      if (!cod) {
+        return `<button type="button" class="btn-copiar sem-codigo" disabled>${prefixo}: —</button>`;
+      }
+      const encoded = encodeURIComponent(cod);
+      return `<button type="button" class="btn-copiar" title="Clique para copiar o código" onclick="copiarTexto(decodeURIComponent('${encoded}'), this)">${prefixo}: ${escaparHtml(cod)}</button>`;
     }
 
     async function carregarEstado() {
@@ -215,68 +296,48 @@
       }
     }
 
-    function montarItemVizinhanca(cand, indiceNaLista, tipo) {
-      const classTexto = cand.classificacao ? `Class.: ${escaparHtml(cand.classificacao)}` : 'Class.: —';
-      const codTexto = cand.codigo ? escaparHtml(cand.codigo) : 'Sem cód.';
-      const extraClasse = tipo === 'prox-imediato' ? 'prox prox-imediato' : tipo;
-
-      return `
-        <div class="viz-item ${extraClasse}">
-          <div class="viz-esq">
-            <div class="viz-nome">#${indiceNaLista + 1} • ${escaparHtml(cand.nome)}</div>
-            <div class="viz-meta">${classTexto}</div>
-          </div>
-          <span class="viz-cod">${codTexto}</span>
-        </div>
-      `;
-    }
-
-    function renderizarVizinhanca(lista) {
+    function renderizarContexto(lista) {
       const candidatos = Array.isArray(lista.candidatos) ? lista.candidatos : [];
-      const idxAtual = Number(lista.indiceAtual || 0); // 1-based para o atual; próximo começa em idxAtual (0-based)
-
+      const idxAtual = Number(lista.indiceAtual || 0); // 1-based para atual; próximo em idxAtual (0-based)
       document.getElementById('contadorPosicao').textContent = `Chamados: ${idxAtual}/${lista.total}`;
 
-      // Anteriores: os 3 anteriores ao chamado atual (excluindo o atual)
-      // Se idxAtual = 5, atual é índice 4 (0-based); anteriores são índices 3, 2, 1 (do mais recente ao mais antigo)
-      const anteriores = [];
-      for (let i = idxAtual - 2; i >= Math.max(0, idxAtual - 4); i--) {
-        anteriores.push({ cand: candidatos[i], idx: i });
-      }
+      // Apenas 1 anterior (índice 0-based: idxAtual - 2) e 1 próximo (índice 0-based: idxAtual)
+      const antCand = idxAtual >= 2 ? candidatos[idxAtual - 2] : null;
+      const proxCand = idxAtual < candidatos.length ? candidatos[idxAtual] : null;
 
-      const divAnt = document.getElementById('listaAnteriores');
-      if (anteriores.length === 0) {
-        divAnt.innerHTML = `<div class="viz-vazio">Nenhum anterior registrado</div>`;
+      let html = '';
+
+      if (antCand) {
+        html += `
+          <div class="ctx-card anterior">
+            <div>
+              <span class="ctx-tag tag-ant">Anterior (#${idxAtual - 1})</span>
+              <div class="ctx-nome">${escaparHtml(antCand.nome)}</div>
+              <div class="ctx-sub">Classificação: ${escaparHtml(antCand.classificacao || '—')}</div>
+            </div>
+            <div>${renderBotaoCodigo(antCand.codigo, 'Cód.')}</div>
+          </div>
+        `;
       } else {
-        divAnt.innerHTML = anteriores
-          .map(item => montarItemVizinhanca(item.cand, item.idx, 'ant'))
-          .join('');
+        html += `<div class="ctx-vazio">Anterior: nenhum registro anterior</div>`;
       }
 
-      // Marcador central do atual
-      const marcador = document.getElementById('marcadorAtual');
-      if (lista.atual) {
-        const cInfo = lista.classificacaoAtual ? ` • Class. ${lista.classificacaoAtual}` : '';
-        const codInfo = lista.codigoAtual ? ` • Cód. ${lista.codigoAtual}` : '';
-        marcador.textContent = `ATUAL (#${idxAtual}): ${lista.atual}${cInfo}${codInfo}`;
+      if (proxCand) {
+        html += `
+          <div class="ctx-card proximo">
+            <div>
+              <span class="ctx-tag tag-prox">Próximo (#${idxAtual + 1})</span>
+              <div class="ctx-nome">${escaparHtml(proxCand.nome)}</div>
+              <div class="ctx-sub">Classificação: ${escaparHtml(proxCand.classificacao || '—')}</div>
+            </div>
+            <div>${renderBotaoCodigo(proxCand.codigo, 'Cód.')}</div>
+          </div>
+        `;
       } else {
-        marcador.textContent = `ATUAL: NINGUÉM CHAMADO`;
+        html += `<div class="ctx-vazio">Próximo: fim da lista</div>`;
       }
 
-      // Próximos: os 3 próximos a partir de idxAtual (0-based)
-      const proximos = [];
-      for (let j = idxAtual; j < Math.min(candidatos.length, idxAtual + 3); j++) {
-        proximos.push({ cand: candidatos[j], idx: j, imediato: j === idxAtual });
-      }
-
-      const divProx = document.getElementById('listaProximos');
-      if (proximos.length === 0) {
-        divProx.innerHTML = `<div class="viz-vazio">Não há mais candidatos à frente</div>`;
-      } else {
-        divProx.innerHTML = proximos
-          .map(item => montarItemVizinhanca(item.cand, item.idx, item.imediato ? 'prox-imediato' : 'prox'))
-          .join('');
-      }
+      document.getElementById('boxContexto').innerHTML = html;
     }
 
     function renderizar() {
@@ -293,10 +354,11 @@
         badgesEl.style.display = 'flex';
         document.getElementById('atualClass').textContent =
           `Classificação: ${lista.classificacaoAtual || '—'}`;
-        document.getElementById('atualCod').textContent =
-          `Código: ${lista.codigoAtual || '—'}`;
+        document.getElementById('atualCodContainer').innerHTML =
+          renderBotaoCodigo(lista.codigoAtual, 'Código');
       } else {
         badgesEl.style.display = 'none';
+        document.getElementById('atualCodContainer').innerHTML = '';
       }
 
       document.getElementById('atualInfo').textContent = lista.atual
@@ -305,12 +367,12 @@
 
       const proxDet = lista.proximoDetalhe;
       if (lista.proximo) {
-        const extras = [];
-        if (proxDet && proxDet.classificacao) extras.push(`Class. ${escaparHtml(proxDet.classificacao)}`);
-        if (proxDet && proxDet.codigo) extras.push(`Cód. ${escaparHtml(proxDet.codigo)}`);
-        const sufixo = extras.length ? ` <span style="color:#94a3b8;">(${extras.join(' • ')})</span>` : '';
+        const classInfo = proxDet && proxDet.classificacao
+          ? ` <span style="color:#fde047;">(Class. ${escaparHtml(proxDet.classificacao)})</span>`
+          : '';
+        const codBtn = proxDet && proxDet.codigo ? renderBotaoCodigo(proxDet.codigo, 'Cód.') : '';
         document.getElementById('proximoBox').innerHTML =
-          `Próximo: <strong>${escaparHtml(lista.proximo)}</strong>${sufixo}`;
+          `<span>Próximo: <strong>${escaparHtml(lista.proximo)}</strong>${classInfo}</span>${codBtn}`;
       } else {
         document.getElementById('proximoBox').innerHTML = `<strong>Fim da lista!</strong>`;
       }
@@ -320,7 +382,7 @@
       document.getElementById('btnVoltar').disabled = lista.indiceAtual === 0 || carregando;
       document.getElementById('btnReset').disabled = carregando;
 
-      renderizarVizinhanca(lista);
+      renderizarContexto(lista);
     }
 
     async function acao(tipo) {
