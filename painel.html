@@ -8,14 +8,14 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0; background: #020617; color: #f8fafc;
-      min-height: 100vh; display: flex; flex-direction: column; padding: 24px;
-      gap: 20px;
+      min-height: 100vh; display: flex; flex-direction: column; padding: 20px 24px;
+      gap: 16px;
     }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 2px solid #1e293b; padding-bottom: 12px;
+      border-bottom: 2px solid #1e293b; padding-bottom: 10px;
     }
-    header h1 { margin: 0; font-size: 1.6rem; color: #38bdf8; letter-spacing: 0.5px; }
+    header h1 { margin: 0; font-size: 1.5rem; color: #38bdf8; letter-spacing: 0.5px; }
     .header-right { display: flex; align-items: center; gap: 12px; }
     .fila-badge {
       background: #1e293b; border: 1px solid #fde047; color: #fde047;
@@ -28,60 +28,82 @@
     }
     .destaque {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border: 3px solid #38bdf8; border-radius: 20px; padding: 28px 32px;
+      border: 3px solid #38bdf8; border-radius: 20px; padding: 22px 28px;
       text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
     }
     .destaque.piscar {
       background: #0369a1; border-color: #fde047; transform: scale(1.01);
     }
     .destaque-topo {
       display: flex; justify-content: center; align-items: center; gap: 10px;
-      flex-wrap: wrap; margin-bottom: 10px;
+      flex-wrap: wrap; margin-bottom: 8px;
     }
     .destaque-tag {
       display: inline-block; background: #38bdf8; color: #020617;
-      font-weight: 800; padding: 6px 18px; border-radius: 999px;
-      font-size: 1.1rem; text-transform: uppercase;
+      font-weight: 800; padding: 5px 16px; border-radius: 999px;
+      font-size: 1.05rem; text-transform: uppercase;
     }
     .destaque-class {
       display: none; align-items: center;
       background: rgba(253, 224, 71, 0.16); border: 2px solid #fde047; color: #fde047;
-      font-weight: 800; padding: 5px 16px; border-radius: 999px;
-      font-size: 1.1rem; letter-spacing: 0.4px;
+      font-weight: 800; padding: 4px 14px; border-radius: 999px;
+      font-size: 1.05rem; letter-spacing: 0.4px;
     }
     .destaque-nome {
-      font-size: clamp(2.4rem, 4.8vw, 4.3rem); font-weight: 900;
-      margin: 8px 0; color: #ffffff; line-height: 1.1;
+      font-size: clamp(2.2rem, 4.4vw, 3.9rem); font-weight: 900;
+      margin: 6px 0; color: #ffffff; line-height: 1.1;
     }
     .destaque-atendente {
-      font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 700; color: #fde047; margin-top: 8px;
+      font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 700; color: #fde047; margin-top: 6px;
     }
+
     .grid-listas {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px; flex: 1; align-content: start;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 14px;
+      flex: 1;
     }
+    @media (max-width: 700px) {
+      .grid-listas {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+    }
+
     .card-lista {
       background: #0f172a; border: 1px solid #334155; border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 155px;
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 8px;
     }
     .card-cargo {
-      font-size: 1.05rem; font-weight: 800; color: #38bdf8;
-      border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 10px;
+      font-size: 0.98rem; font-weight: 800; color: #38bdf8;
+      border-bottom: 1px solid #1e293b; padding-bottom: 6px; margin-bottom: 6px;
       display: flex; justify-content: space-between; gap: 8px;
     }
-    .card-atual { font-size: 1.35rem; font-weight: 800; color: #fff; margin: 4px 0; }
+    .card-atual { font-size: 1.22rem; font-weight: 800; color: #fff; margin: 2px 0; }
     .card-class {
-      display: inline-block; font-size: 0.85rem; font-weight: 800; color: #fde047;
+      display: inline-block; font-size: 0.78rem; font-weight: 800; color: #fde047;
       background: rgba(253, 224, 71, 0.12); border: 1px solid rgba(253, 224, 71, 0.35);
-      padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 4px;
     }
-    .card-atendente { font-size: 0.96rem; color: #fde047; font-weight: 700; margin-top: 4px; }
-    .card-proximo {
-      margin-top: 12px; padding-top: 8px; border-top: 1px dashed #334155;
-      font-size: 0.9rem; color: #94a3b8;
+    .card-atendente { font-size: 0.88rem; color: #fde047; font-weight: 700; margin-top: 2px; }
+
+    .card-proximos {
+      margin-top: 4px; padding-top: 7px; border-top: 1px dashed #334155;
+      font-size: 0.8rem; color: #94a3b8;
     }
+    .card-proximos-titulo {
+      font-weight: 700; color: #cbd5e1; margin-bottom: 4px; font-size: 0.76rem;
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .prox-linha {
+      display: flex; justify-content: space-between; gap: 6px;
+      padding: 2px 0; color: #cbd5e1;
+    }
+    .prox-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .prox-class { color: #fde047; font-weight: 700; white-space: nowrap; font-size: 0.75rem; }
   </style>
 </head>
 <body>
@@ -114,6 +136,15 @@
     const idsConhecidos = new Set();
     const filaChamadas = [];
     let processandoChamada = false;
+    let piscarTimer = null;
+
+    function escaparHtml(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function atualizarBadgeFila() {
       const badge = document.getElementById('filaBadge');
@@ -127,37 +158,51 @@
     }
 
     function ativarSom() {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
       somAtivo = true;
       const btn = document.getElementById('btnSom');
       btn.textContent = 'Som Ativado';
       btn.style.background = '#16a34a';
-      tocarCampainha(() => {
-        falarTexto('Som ativado.', () => {});
-      });
+
+      tocarCampainha().then(() => falarTexto('Som ativado.'));
     }
 
-    function tocarCampainha(aoTerminar) {
-      if (!somAtivo || !audioCtx) {
-        if (typeof aoTerminar === 'function') aoTerminar();
-        return;
-      }
-      const agora = audioCtx.currentTime;
-      [660, 523.25].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, agora + idx * 0.25);
-        gain.gain.setValueAtTime(0.3, agora + idx * 0.25);
-        gain.gain.exponentialRampToValueAtTime(0.001, agora + idx * 0.25 + 0.6);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(agora + idx * 0.25);
-        osc.stop(agora + idx * 0.25 + 0.6);
+    function tocarCampainha() {
+      return new Promise(resolve => {
+        if (!somAtivo || !audioCtx) {
+          setTimeout(resolve, 250);
+          return;
+        }
+        try {
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const agora = audioCtx.currentTime;
+          // Dois tons: 0.00s a 0.60s e 0.25s a 0.85s -> termina em ~0.90s
+          [660, 523.25].forEach((freq, idx) => {
+            const inicio = agora + idx * 0.25;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, inicio);
+            gain.gain.setValueAtTime(0.001, inicio);
+            gain.gain.linearRampToValueAtTime(0.32, inicio + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.6);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(inicio);
+            osc.stop(inicio + 0.62);
+          });
+          setTimeout(resolve, 920);
+        } catch (e) {
+          setTimeout(resolve, 350);
+        }
       });
-      setTimeout(() => {
-        if (typeof aoTerminar === 'function') aoTerminar();
-      }, 650);
     }
 
     function primeiroEUltimoNome(nomeCompleto) {
@@ -168,45 +213,48 @@
       return `${partes[0]} ${partes[partes.length - 1]}`;
     }
 
-    function falarTexto(texto, aoTerminar) {
-      const concluir = () => {
-        if (typeof aoTerminar === 'function') aoTerminar();
-      };
+    function falarTexto(texto) {
+      return new Promise(resolve => {
+        let resolvido = false;
+        let timerSeguranca = null;
 
-      if (!somAtivo || !('speechSynthesis' in window)) {
-        setTimeout(concluir, 1200);
-        return;
-      }
-
-      try {
-        const utter = new SpeechSynthesisUtterance(texto);
-        utter.lang = 'pt-BR';
-        utter.rate = 0.98;
-        utter.pitch = 1;
-        utter.volume = 1;
-
-        const vozes = window.speechSynthesis.getVoices();
-        const vozPt = vozes.find(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
-        if (vozPt) utter.voice = vozPt;
-
-        let finalizou = false;
-        const encerrarUmaVez = () => {
-          if (finalizou) return;
-          finalizou = true;
+        const concluir = () => {
+          if (resolvido) return;
+          resolvido = true;
           clearTimeout(timerSeguranca);
-          setTimeout(concluir, 400);
+          setTimeout(resolve, 350);
         };
 
-        const estimativaMs = Math.max(2200, texto.length * 95);
-        const timerSeguranca = setTimeout(encerrarUmaVez, estimativaMs);
+        if (!somAtivo || !('speechSynthesis' in window)) {
+          setTimeout(concluir, 1100);
+          return;
+        }
 
-        utter.onend = encerrarUmaVez;
-        utter.onerror = encerrarUmaVez;
+        try {
+          // Garante que não há fala travada antes de iniciar a próxima da fila
+          window.speechSynthesis.cancel();
 
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        setTimeout(concluir, 1200);
-      }
+          const utter = new SpeechSynthesisUtterance(texto);
+          utter.lang = 'pt-BR';
+          utter.rate = 0.98;
+          utter.pitch = 1;
+          utter.volume = 1;
+
+          const vozes = window.speechSynthesis.getVoices();
+          const vozPt = vozes.find(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
+          if (vozPt) utter.voice = vozPt;
+
+          const estimativaMs = Math.max(2200, texto.length * 95);
+          timerSeguranca = setTimeout(concluir, estimativaMs);
+
+          utter.onend = concluir;
+          utter.onerror = concluir;
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          setTimeout(concluir, 1100);
+        }
+      });
     }
 
     function exibirDestaqueChamada(chamada, piscar) {
@@ -230,32 +278,62 @@
 
       if (piscar) {
         const box = document.getElementById('boxDestaque');
+        box.classList.remove('piscar');
+        void box.offsetWidth;
         box.classList.add('piscar');
-        setTimeout(() => box.classList.remove('piscar'), 2500);
+        clearTimeout(piscarTimer);
+        piscarTimer = setTimeout(() => box.classList.remove('piscar'), 2200);
       }
     }
 
-    function processarFilaChamadas() {
+    async function processarFilaChamadas() {
       atualizarBadgeFila();
       if (processandoChamada || filaChamadas.length === 0) return;
 
       processandoChamada = true;
-      const chamada = filaChamadas.shift();
+
+      while (filaChamadas.length > 0) {
+        const chamada = filaChamadas.shift();
+        atualizarBadgeFila();
+
+        // 1. Atualiza o destaque visual imediatamente para a chamada atual da fila
+        exibirDestaqueChamada(chamada, true);
+
+        // 2. Toca o bip completo antes de falar
+        await tocarCampainha();
+
+        // 3. Fala o nome e o cargo (SEM ler a classificação)
+        const nomeCurto = primeiroEUltimoNome(chamada.nome);
+        const cargo = chamada.cargo ? `cargo ${chamada.cargo}` : '';
+        const frase = `${['Atenção', nomeCurto, cargo].filter(Boolean).join(', ')}.`;
+        await falarTexto(frase);
+      }
+
+      processandoChamada = false;
       atualizarBadgeFila();
+    }
 
-      exibirDestaqueChamada(chamada, true);
+    function obterTresProximos(lista) {
+      const candidatos = Array.isArray(lista.candidatos) ? lista.candidatos : [];
+      const idx = Number(lista.indiceAtual || 0);
+      if (candidatos.length > 0) {
+        return candidatos.slice(idx, idx + 3).map(c => ({
+          nome: c.nome,
+          classificacao: c.classificacao || ''
+        }));
+      }
+      const filaRestante = Array.isArray(lista.filaRestante) ? lista.filaRestante : [];
+      return filaRestante.slice(0, 3).map(nome => ({ nome, classificacao: '' }));
+    }
 
-      const nomeCurto = primeiroEUltimoNome(chamada.nome);
-      const classTexto = chamada.classificacao ? `classificação ${chamada.classificacao}` : '';
-      const cargo = chamada.cargo ? `cargo ${chamada.cargo}` : '';
-      const frase = `${['Atenção', nomeCurto, classTexto, cargo].filter(Boolean).join(', ')}.`;
-
-      tocarCampainha(() => {
-        falarTexto(frase, () => {
-          processandoChamada = false;
-          processarFilaChamadas();
-        });
-      });
+    function ajustarGradeDuasLinhas(grid, totalListas) {
+      if (window.innerWidth <= 700) {
+        grid.style.gridTemplateColumns = '1fr';
+        return;
+      }
+      const qtd = Math.max(1, Number(totalListas || 0));
+      const colunas = Math.max(1, Math.ceil(qtd / 2));
+      grid.style.gridTemplateColumns = `repeat(${colunas}, minmax(240px, 1fr))`;
     }
 
     function montarUrlStatus() {
@@ -319,27 +397,43 @@
           }
         }
 
+        const listas = Array.isArray(data.listas) ? data.listas : [];
         const grid = document.getElementById('gridListas');
+        ajustarGradeDuasLinhas(grid, listas.length);
         grid.innerHTML = '';
-        (data.listas || []).forEach(lista => {
+
+        listas.forEach(lista => {
           const responsavelLista = lista.atendente || lista.mesa || '';
           const card = document.createElement('div');
           card.className = 'card-lista';
+
           const classBadge = lista.atual && lista.classificacaoAtual
-            ? `<div class="card-class">Classificação: ${lista.classificacaoAtual}</div>`
+            ? `<div class="card-class">Class.: ${escaparHtml(lista.classificacaoAtual)}</div>`
             : '';
+
+          const tresProximos = obterTresProximos(lista);
+          const proximosHtml = tresProximos.length > 0
+            ? tresProximos.map((p, i) => `
+                <div class="prox-linha">
+                  <span class="prox-nome">${i + 1}. ${escaparHtml(p.nome)}</span>
+                  ${p.classificacao ? `<span class="prox-class">Class. ${escaparHtml(p.classificacao)}</span>` : ''}
+                </div>
+              `).join('')
+            : `<div class="prox-linha"><span class="prox-nome" style="color:#64748b;">Fim da lista</span></div>`;
+
           card.innerHTML = `
             <div>
               <div class="card-cargo">
-                <span>${lista.cargo}</span>
+                <span>${escaparHtml(lista.cargo)}</span>
                 <span>${lista.indiceAtual}/${lista.total}</span>
               </div>
               ${classBadge}
-              <div class="card-atual">${lista.atual || 'Aguardando'}</div>
-              <div class="card-atendente">${lista.atual && responsavelLista ? `Atendente: ${responsavelLista}` : ''}</div>
+              <div class="card-atual">${escaparHtml(lista.atual || 'Aguardando')}</div>
+              <div class="card-atendente">${lista.atual && responsavelLista ? `Atendente: ${escaparHtml(responsavelLista)}` : ''}</div>
             </div>
-            <div class="card-proximo">
-              Próximo: <strong>${lista.proximo || 'Fim da lista'}</strong>
+            <div class="card-proximos">
+              <div class="card-proximos-titulo">Próximos</div>
+              ${proximosHtml}
             </div>
           `;
           grid.appendChild(card);
@@ -348,6 +442,12 @@
         console.error('Erro ao atualizar painel:', e);
       }
     }
+
+    window.addEventListener('resize', () => {
+      const grid = document.getElementById('gridListas');
+      const total = grid ? grid.children.length : 0;
+      if (grid && total > 0) ajustarGradeDuasLinhas(grid, total);
+    });
 
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
